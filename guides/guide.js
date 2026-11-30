@@ -28,5 +28,10 @@
     var a = e.target.closest && e.target.closest("a[data-cta]");
     if(a) track("guide_cta_clicked", { cta: a.getAttribute("data-cta") });
   });
+  // "Get Dwellable": phones go straight to their app store; everyone else to the homepage sign-up.
+  var ua = navigator.userAgent;
+  var store = /iPhone|iPad|iPod/.test(ua) ? "https://apps.apple.com/app/id6444394386"
+            : /Android/.test(ua) ? "https://play.google.com/store/apps/details?id=com.dwellable" : null;
+  if(store) document.querySelectorAll("a[data-get]").forEach(function(a){ a.href = store; });
   track("guide_viewed");
 })();

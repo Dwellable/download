@@ -59,3 +59,14 @@ footer a{color:inherit}
 .index a{display:block;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:16px 20px;text-decoration:none;color:var(--ink)}
 .index a b{display:block;color:var(--evergreen);font-size:1.1rem}
 .index a span{font-size:.96rem;color:var(--ink-soft)}
+.quick .stat{font-size:1.75rem;font-weight:800;letter-spacing:-.025em;line-height:1.1;color:var(--evergreen);margin:2px 0 8px}
+.quick p{font-size:1.02rem}
+.cta-top{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:14px 16px;border-radius:18px;background:radial-gradient(120% 160% at 90% 0%,#FFE2A3 0%,#FBEFD6 50%,var(--cream) 100%);border:1px solid #F0DDB5}
+.cta-top img{flex:none;border-radius:12px}
+.cta-top .txt{flex:1;min-width:0}
+.cta-top .txt b{display:block;color:var(--evergreen);font-size:1.02rem;line-height:1.25}
+.cta-top .txt span{display:block;font-size:.9rem;color:var(--ink-soft);line-height:1.35;margin-top:2px}
+.cta-top .acts{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+.cta-top .apps{font-size:.78rem;color:var(--ink-soft)}
+.cta-top .apps a{color:inherit}
+@media (max-width:620px){.cta-top{flex-wrap:wrap}.cta-top .acts{flex-direction:row;width:100%;justify-content:space-between}}
