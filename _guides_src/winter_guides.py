@@ -547,13 +547,14 @@ W.append(dict(
 # ---------------------------------------------------------------- CO detectors
 W.append(dict(
     slug="carbon-monoxide-detectors",
-    title="Carbon Monoxide Detectors: Where to Put Them, How Many You Need, and When to Replace Them | Dwellable",
-    desc="Put a carbon monoxide detector on every level of your home and outside each sleeping area, test them monthly, and replace them every 5 to 10 years. What to do if one goes off, and the symptoms of CO poisoning.",
-    h1="Where should carbon monoxide detectors go, and how many do you need?",
+    modified="2026-12-13",
+    title="How Many Carbon Monoxide Detectors Do I Need? (And Where to Put Them) | Dwellable",
+    desc="You need one carbon monoxide detector on every level of your home, plus one outside each separate sleeping area. Most two-story homes with a basement need three. Where they go, how to choose one, and when to replace them.",
+    h1="How many carbon monoxide detectors do you need?",
     crumb="Carbon monoxide detectors",
     read="5 minute read",
-    stat="One on every level, and outside bedrooms",
-    quick="Any home with a gas or oil furnace, a gas stove or water heater, a fireplace or an attached garage should have a carbon monoxide detector on every level and outside each sleeping area, since CO has no smell or color and a detector is the only real way to know it's there.",
+    stat="One on every level, plus one outside each sleeping area",
+    quick="Count the levels of your home, including the basement, and add one for each separate sleeping area. Most two-story homes with a basement need three. Any home with a gas or oil furnace, a gas stove or water heater, a fireplace or an attached garage should have them, since carbon monoxide has no smell or color and a detector is the only real way to know it's there.",
     cta=("Not sure what in your home burns fuel?", "Dwellable knows your home's heating, water heater and appliances, and can tell you where detectors make sense and remind you when they're due to be replaced."),
     urgent=("If your CO alarm goes off", [
         "<b>Get everyone out of the house right away,</b> including pets, and leave the door open behind you.",
@@ -563,6 +564,21 @@ W.append(dict(
     body="""
   <h2>Why carbon monoxide detectors matter</h2>
   <p>Carbon monoxide is produced whenever fuel is burned, whether that's natural gas, oil, propane, wood or gasoline, and a furnace with a cracked heat exchanger, a blocked chimney or a car left running in an attached garage can all let it build up inside. Because it's colorless and odorless, the early symptoms are easy to mistake for the flu, which is why a working detector is so important, particularly in the bedrooms where people are asleep.</p>
+
+  <h2>How many do you need for your home?</h2>
+  <p>The rule of thumb is one on every level and one outside each place where people sleep, and when a hallway outside the bedrooms is on a level that already needs one, a single detector covers both.</p>
+  <table>
+    <thead><tr><th>Your home</th><th>Detectors</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>One-story home, no basement, bedrooms along one hallway</td><td>1</td><td>In the hallway outside the bedrooms</td></tr>
+      <tr><td>One-story home with a basement</td><td>2</td><td>Basement, and the bedroom hallway</td></tr>
+      <tr><td>Two-story home, bedrooms upstairs, no basement</td><td>2</td><td>Main floor, and the upstairs hallway</td></tr>
+      <tr><td>Two-story home with a basement</td><td>3</td><td>Basement, main floor, and the upstairs hallway</td></tr>
+      <tr><td>Bedrooms in two separate wings or on two floors</td><td>Add 1</td><td>Outside the second sleeping area</td></tr>
+      <tr><td>A bedroom with a fireplace or fuel-burning heater in it</td><td>Add 1</td><td>Inside that bedroom</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Local codes vary, and some states also require one near an attached garage door or in each bedroom, so check your state's rules if you're selling the home or doing work that needs a permit.</p>
 
   <h2>Symptoms of carbon monoxide poisoning</h2>
   <ul>
@@ -580,11 +596,19 @@ W.append(dict(
     <li><b>Keep them about 15 feet from fuel-burning appliances,</b> and away from bathrooms, windows and heat vents, which can cause false alarms or keep the detector from reading the air properly.</li>
   </ol>
 
+  <h2>How do you choose a carbon monoxide detector?</h2>
+  <ul class="checks">
+    <li><b>Look for the UL 2034 listing</b> on the box, which means it has been tested to the US safety standard for CO alarms.</li>
+    <li><b>Pick a power type that suits the spot.</b> Plug-in models with a battery backup are easy in hallways near an outlet, sealed 10-year battery models go anywhere, and hardwired ones are best when you want them interconnected.</li>
+    <li><b>A digital display is worth the few extra dollars,</b> since it shows the current and peak CO level, which helps you and the fire department figure out what happened.</li>
+    <li><b>Make sure it's a carbon monoxide (CO) detector,</b> not a carbon dioxide (CO2) monitor. They sound alike, but only a CO detector protects you from poisoning.</li>
+  </ul>
+
   <h2>How do you keep them working?</h2>
   <ul class="checks">
     <li><b>Test them once a month</b> with the test button, and replace batteries once a year if they aren't the sealed 10-year kind.</li>
     <li><b>Replace the whole detector</b> every 5 to 10 years, depending on the model. The date is printed on the back, and most will chirp in a distinct pattern when they reach the end of their life.</li>
-    <li><b>Consider combination smoke and CO alarms</b> when it's time to replace your smoke alarms, which covers both with fewer devices on the ceiling.</li>
+    <li><b>Consider combination smoke and CO alarms</b> when it's time to replace your smoke alarms, which covers both with less devices on the ceiling.</li>
     <li><b>Interconnected alarms</b> are worth considering in larger homes, since when one goes off they all do, and that makes a real difference upstairs in the middle of the night.</li>
   </ul>
 
@@ -604,7 +628,11 @@ W.append(dict(
   </table>
 """,
     faqs=[
-        ("How many carbon monoxide detectors do I need?", "At least one on every level of the home and one outside each separate sleeping area. Larger homes, or homes with several fuel-burning appliances, may need more."),
+        ("How many carbon monoxide detectors do I need?", "At least one on every level of the home and one outside each separate sleeping area. Most two-story homes with a basement need three. Larger homes, or homes with several fuel-burning appliances, may need more."),
+        ("Do you need a carbon monoxide detector in every room?", "No. You need one on every level and outside each sleeping area. The only rooms that need their own are bedrooms with a fireplace or fuel-burning heater inside."),
+        ("Is a CO2 detector the same as a carbon monoxide detector?", "No. CO2 is carbon dioxide, which you breathe out, and CO2 monitors measure stuffy air. Carbon monoxide (CO) is the poisonous gas from burning fuel, and you need a CO detector for that."),
+        ("Is a combination smoke and CO alarm enough?", "Yes, as long as it's UL listed for both and you have one in each place a CO detector belongs: every level and outside each sleeping area."),
+        ("Do I need a carbon monoxide detector if I have oil heat?", "Yes. An oil furnace or boiler burns fuel and can leak carbon monoxide if the burner, chimney or heat exchanger has a problem, so put one on the level with the burner and outside the bedrooms."),
         ("Where should you not put a carbon monoxide detector?", "Avoid placing them right next to furnaces, water heaters or stoves, in bathrooms, or near windows and heat vents, all of which can cause false alarms or slow readings."),
         ("How long do carbon monoxide detectors last?", "Most last 5 to 10 years. Check the date on the back and replace them when they reach the end of their life, which many will announce with a distinct chirp."),
         ("Do I need a carbon monoxide detector if I have all-electric appliances?", "If nothing in the home burns fuel and there's no attached garage or fireplace, the risk is much lower. Many building codes still require them, and they're inexpensive peace of mind."),
