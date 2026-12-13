@@ -107,13 +107,14 @@ G.append(dict(
 # ---------------------------------------------------------------- oil burner
 G.append(dict(
     slug="oil-burner-tune-up",
-    title="Oil Burner Tune-Up: What It Covers, How Often, and What It Costs | Dwellable",
-    desc="Oil furnaces and boilers need a cleaning and tune-up once a year, ideally in late summer. What the tech does, why the oil filter and nozzle get replaced, warning signs, the reset button rule, and typical costs.",
-    h1="Oil burner tune-up: what it covers and when to get one",
+    modified="2026-12-13",
+    title="Oil Burner Tune-Up: How Often, What It Costs, and What's Included | Dwellable",
+    desc="Schedule an oil burner tune-up once a year, ideally August to October. It usually costs $200 to $400 and includes a new nozzle and oil filter. What changes for an oil boiler, warning signs, and the reset button rule.",
+    h1="Oil burner tune-up: how often, what it costs, and what's included",
     crumb="Oil burner tune-up",
     read="6 minute read",
     stat="Once a year, in late summer",
-    quick="An oil furnace or boiler needs a cleaning and tune-up every year, ideally in August to October before you need the heat, and the oil filter and nozzle are replaced at that visit.",
+    quick="An oil furnace or boiler needs a cleaning and tune-up every year, ideally in August to October before you need the heat. Most companies charge $200 to $400, and the oil filter and burner nozzle are replaced at that visit.",
     cta_short="Dwellable reminds you to book the tune-up and to fill the tank before it runs low.",
     urgent=("Call for service now if", [
         "<b>The reset button keeps tripping.</b> Press it once. If the burner stops again, don't keep pressing: each press can spray unburned oil into the chamber, which can cause a puffback or fire.",
@@ -145,6 +146,19 @@ G.append(dict(
     </tbody>
   </table>
   <p class="note">Oil companies get swamped in the first cold week. Booking in late summer usually means a faster visit and sometimes a lower price.</p>
+
+  <h2>How often should the oil burner nozzle be changed?</h2>
+  <p>Once a year, at the tune-up, even if it looks fine, since the tiny opening wears and clogs slowly enough that you won't notice until the burner is using more oil and making more soot than it should. The size, spray angle and pattern are stamped on the side of the nozzle (for example 0.85 GPH, 80 degrees, type B), and on common burners like the Beckett AFG or Riello the tech should replace it with exactly the same one unless a combustion test shows a different size would burn cleaner.</p>
+  <p>We recommend leaving the nozzle to the tech, because changing it means opening the burner and setting the electrodes, and afterward the flame has to be checked with a combustion analyzer.</p>
+
+  <h2>Is a tune-up different for an oil boiler?</h2>
+  <p>The burner side is the same: a new nozzle and oil filter, soot vacuumed out, and a combustion test. A boiler heats water or makes steam instead of warm air, so the tech also checks the parts that move that water around.</p>
+  <ul class="checks">
+    <li><b>Hot water boilers:</b> the pressure gauge (usually 12 to 15 psi when cold), the circulator pump, the expansion tank, and the pressure relief valve.</li>
+    <li><b>Steam boilers:</b> the water level in the sight glass, the low water cutoff (which they'll flush), and the pressure control.</li>
+    <li><b>Both:</b> the aquastat or controls that set the water temperature, and any leaks at the fittings or near the base.</li>
+  </ul>
+  <p>An oil furnace, on the other hand, also gets its air filter, blower and belt looked at, since it moves heat with air instead of water.</p>
 
   <h2>Signs it's overdue</h2>
   <div class="causes">
@@ -178,7 +192,9 @@ G.append(dict(
 """,
     cta=("Never miss the yearly cleaning", "Dwellable knows your home heats with oil. It reminds you to book the tune-up in late summer, to fill the tank before it runs low, and finds a well-reviewed local oil service company if you need one."),
     faqs=[
-        ("How often does an oil furnace need a tune-up?", "Once a year. Oil leaves soot behind, and even a thin layer lowers efficiency and can lead to puffbacks. Late summer or early fall is the best time."),
+        ("How often should I schedule an oil burner tune-up?", "Once a year, for a furnace or a boiler. Oil leaves soot behind, and even a thin layer lowers efficiency and can lead to puffbacks. Late summer or early fall is the best time."),
+        ("How much does an oil burner tune-up cost?", "Usually $200 to $400 for the cleaning, nozzle and filter. Many oil delivery companies include it in a yearly service plan of $200 to $500, which also covers some parts and priority calls."),
+        ("How often should oil burner nozzles be changed?", "Every year, at the tune-up. A worn nozzle wastes oil and makes soot long before it looks bad."),
         ("How often should I change or clean the oil furnace filter?", "The oil filter is replaced, not cleaned, once a year during the tune-up. Replace it again if you run out of oil, since sludge from the tank can clog it. The air filter on a forced-air oil furnace is separate and gets changed every 1 to 3 months."),
         ("Can I do an oil burner tune-up myself?", "You can change the air filter and keep the area clean. The nozzle, oil filter and combustion adjustments need a licensed tech with a combustion analyzer, and air in the oil line has to be bled after a filter change."),
         ("How many times can I press the reset button on my oil burner?", "Once. If it doesn't stay running, call for service. Repeated presses can fill the chamber with unburned oil and cause a puffback or fire."),
@@ -566,7 +582,7 @@ SUMMARIES = {
     "ice-on-steps-and-walkways": "Which ice melt to use, how much to put down, and how to stop ice from forming.",
     "space-heater-safety": "Three feet of space, straight into the wall, and off when you leave the room.",
     "chimney-sweep": "Inspect it every year, sweep it when needed, and the warning signs to watch for.",
-    "carbon-monoxide-detectors": "Where they go, how many you need, and when to replace them.",
+    "carbon-monoxide-detectors": "How many you need, where they go, and when to replace them.",
     "oil-burner-tune-up": "Once a year in late summer. What the tech does, the oil filter and nozzle, and the reset button rule.",
     "when-to-service-furnace": "Once a year each, at the right time of year, and what a tune-up covers.",
     "how-often-to-change-air-filter": "Every 1 to 3 months for most filters. Sizes, MERV ratings and which way it goes in.",
@@ -619,13 +635,19 @@ FOOT = """</main>
 """
 
 e = html.escape
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def updated(g):
+    y, m, _ = g.get("modified", DATE).split("-")
+    return f"Updated {MONTHS[int(m) - 1]} {y}"
 
 
 def page(g):
     url = f"{SITE}/guides/{g['slug']}"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": g["h1"], "description": g["desc"],
-         "image": f"{SITE}/assets/house-192.webp", "datePublished": DATE, "dateModified": DATE,
+         "image": f"{SITE}/assets/house-192.webp", "datePublished": DATE, "dateModified": g.get("modified", DATE),
          "author": {"@type": "Organization", "name": "Dwellable", "url": SITE + "/"},
          "publisher": {"@type": "Organization", "name": "Dwellable",
                        "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/house-192.webp"}},
@@ -642,7 +664,7 @@ def page(g):
     out += f"""  <div class="crumbs"><a href="/">Dwellable</a> › <a href="/guides/">Guides</a> › {e(g['crumb'])}</div>
   <article>
   <h1>{e(g['h1'])}</h1>
-  <div class="meta">{g['read']} · {UPDATED}</div>
+  <div class="meta">{g['read']} · {updated(g)}</div>
 
   <aside class="cta-top" aria-label="Ask Dwellable">
     <img src="/assets/house-96.webp" width="44" height="44" alt="">
@@ -696,10 +718,12 @@ for g in G:
 (OUT / "guides" / "index.html").write_text(index())
 
 # Sitemap: the public pages, guides included. robots.txt points at it.
-urls = [(SITE + "/", "1.0"), (SITE + "/guides/", "0.6")] + [(f"{SITE}/guides/{s}", "0.7") for s in ORDER] + \
-       [(SITE + "/terms.html", "0.2"), (SITE + "/privacy-policy.html", "0.2")]
+MOD = {g["slug"]: g.get("modified", DATE) for g in G}
+NEWEST = max(MOD.values())
+urls = [(SITE + "/", "1.0", NEWEST), (SITE + "/guides/", "0.6", NEWEST)] + [(f"{SITE}/guides/{s}", "0.7", MOD[s]) for s in ORDER] + \
+       [(SITE + "/terms.html", "0.2", DATE), (SITE + "/privacy-policy.html", "0.2", DATE)]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f"  <url><loc>{u}</loc><lastmod>{DATE}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n"
+    f"  <url><loc>{u}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority></url>\n" for u, pr, lm in urls) + "</urlset>\n"
 (OUT / "sitemap.xml").write_text(sm)
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 print("built", len(G) + 1, "guides")
