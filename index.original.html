@@ -817,7 +817,7 @@ dialog.cdlg .x svg{width:16px;height:16px}
     a.addEventListener("click", function(){
       var store=a.getAttribute("data-store"), id=storeClick(store);
       if(store==="Play Store"){ // the Android app reads dw_aid from the install referrer to match this click
-        try{ a.href=a.href.split("&referrer=")[0]+"&referrer="+encodeURIComponent("dw_aid="+id); }catch(e){}
+        try{ a.href=a.href.split("&referrer=")[0]+"&referrer="+encodeURIComponent("dw_aid="+id+"&utm_source=dwellable.app&utm_medium=website&utm_campaign=home"); }catch(e){}
       }
     });
   });
