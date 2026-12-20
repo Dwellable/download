@@ -421,7 +421,7 @@ dialog.cdlg .x svg{width:16px;height:16px}
 
     <div class="hero-grid" id="top">
       <div class="copy">
-        <h1><span class="q" id="q" aria-hidden="true"><span class=on><mark>Weird ceiling stain?</mark></span><span><mark>Green crust on a pipe?</mark></span><span><mark>Towel bar pulling out?</mark></span></span><span class="sr">Something wrong at home? </span>Ask Dwellable.</h1>
+        <h1><span class="q" id="q" aria-hidden="true"><span class=on><mark>Weird ceiling stain?</mark></span><span><mark>When to change the filter?</mark></span><span><mark>What heats your house?</mark></span></span><span class="sr">Something wrong at home? </span>Ask Dwellable.</h1>
         <p class="sub">The free app that knows your house. Ask it anything<span class="wide">, get reminders made for your home, and find a local pro when you need one</span>.</p>
         <div class="get" data-get="hero"><a class="btn big store" data-store="App Store" data-os="ios" href="https://apps.apple.com/us/app/dwellable-home-maintenance/id6444394386?itsct=apps_box_badge&amp;itscg=30200" target="_blank" rel="noopener"><span class="ico apple" aria-hidden="true"></span>Download for iPhone</a><a class="btn big store alt" data-store="Play Store" data-os="android" href="https://play.google.com/store/apps/details?id=com.dwellable&amp;pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1" target="_blank" rel="noopener"><span class="ico android" aria-hidden="true"></span>Download for Android</a></div>
         <div class="fine"><span>Free to start<span class="wide">. Takes about a minute</span>.</span><button class="swap" type="button" id="by-text" aria-expanded="false" aria-controls="textbox">Or start by text</button></div>
@@ -440,7 +440,7 @@ dialog.cdlg .x svg{width:16px;height:16px}
 
       <div class="stage" id="stage">
         <div class="floor" aria-hidden="true"></div>
-        <div class="rig in" id="rig" role="img" aria-label="A phone showing the Dwellable app answering a question about a problem at home: the photo, the likely cause, and what to do next.">
+        <div class="rig in" id="rig" role="img" aria-label="A phone showing the Dwellable app answering questions about a home: a problem to fix, a reminder to set, and facts about the house.">
           <div class="phone">
             <div class="slab"></div><div class="slab"></div><div class="slab"></div><div class="slab"></div>
             <div class="body"><div class="bezel">
@@ -643,17 +643,18 @@ dialog.cdlg .x svg{width:16px;height:16px}
   var PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
       PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   var BELL='<svg viewBox="0 0 24 24" fill="none" stroke="#1F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
-  var S=[{"q": "Weird ceiling stain?", "facts": "1957 ranch · Boise", "photo": {"src": "/assets/stain.webp", "w": 400, "h": 609, "alt": "Water stain on a bedroom ceiling", "cap": "Sent 7:40 PM"}, "thread": [["me", "What is this on my ceiling?"], ["it", "Looks like a slow leak. Is there a bathroom above it?"], ["me", "Yes, the upstairs shower"], ["it", "Then it's likely the drain. Two plumbers nearby can look this week."]], "diag": {"t": "Likely the shower drain", "s": "Not urgent"}, "list": {"hd": "Plumbers nearby", "rows": [["0.8 mi · 4.9★", "Text"], ["1.6 mi · 4.8★", "Call"]]}, "remind": {"k": "Sat · 9 AM", "t": "Check the grout seal"}}, {"q": "Green crust on a pipe?", "facts": "Kitchen · Copper lines", "photo": {"src": "/assets/valve.webp", "w": 400, "h": 351, "alt": "Corroded shutoff valve under a kitchen sink", "cap": "Sent 8:12 AM"}, "thread": [["me", "Is this green stuff bad?"], ["it", "That's corrosion on your shutoff valve. It isn't leaking yet."], ["me", "Can I fix it myself?"], ["it", "Yes. Here's exactly what to buy."]], "diag": {"t": "Corroded shutoff valve", "s": "Replace this month", "warn": true}, "list": {"hd": "What to buy", "rows": [["Angle stop valve", "$12"], ["Supply line", "$9"]], "price": true}, "remind": {"k": "Next Sat", "t": "Swap the kitchen valve"}}, {"q": "Towel bar pulling out?", "facts": "Guest bath · Drywall", "photo": {"src": "/assets/towel.webp", "w": 400, "h": 533, "alt": "Towel bar pulling away from a bathroom wall", "cap": "Sent 6:05 PM"}, "thread": [["me", "The towel bar is coming off the wall"], ["it", "The anchors gave out. It's a 20 minute fix."], ["me", "I'd rather hire someone"], ["it", "Two handymen nearby do small jobs like this."]], "diag": {"t": "Drywall anchors failed", "s": "Easy fix"}, "list": {"hd": "Handymen nearby", "rows": [["1.1 mi · 4.9★", "Text"], ["2.3 mi · 4.8★", "Call"]]}, "remind": {"k": "Saved to notes", "t": "Guest bath towel bar"}}];
+  var S=[{"q": "Weird ceiling stain?", "facts": "1957 ranch · Boise", "photo": {"src": "/assets/stain.webp", "w": 400, "h": 609, "alt": "Water stain on a bedroom ceiling", "cap": "Sent 7:40 PM"}, "thread": [["me", "What is this on my ceiling?"], ["it", "Looks like a slow leak. Is there a bathroom above it?"], ["me", "Yes, the upstairs shower"], ["it", "Then it's likely the drain. Two plumbers nearby can look this week."]], "diag": {"t": "Likely the shower drain", "s": "Not urgent"}, "list": {"hd": "Plumbers nearby", "rows": [["0.8 mi · 4.9★", "Text"], ["1.6 mi · 4.8★", "Call"]]}, "remind": {"k": "Sat · 9 AM", "t": "Check the grout seal"}}, {"q": "When to change the filter?", "facts": "Forced air · Gas furnace", "thread": [["me", "How often should I change my furnace filter?"], ["it", "Every 3 months for your furnace. Want a reminder?"], ["me", "Yes please"], ["it", "Done. I'll remind you the first Saturday."]], "diag": {"t": "Reminder set", "s": "Every 3 months"}, "list": {"hd": "Coming up", "rows": [["Furnace filter", "Jan 2"], ["Smoke detectors", "Feb 6"]], "price": true}, "remind": {"k": "Sat · 9 AM", "t": "Change the furnace filter"}}, {"q": "What heats your house?", "facts": "1957 ranch · Boise", "thread": [["me", "What kind of heating do I have?"], ["it", "An oil boiler with baseboard heat. Your home was built in 1957."], ["me", "What should I do for it?"], ["it", "Get it serviced once a year. I added it to your plan."]], "diag": {"t": "Oil boiler, baseboard heat", "s": "From public records"}, "list": {"hd": "Your home", "rows": [["Built", "1957"], ["Size", "1,274 sq ft"]], "price": true}, "remind": {"k": "Every year", "t": "Service the oil boiler"}}];
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   var rig=document.getElementById("rig"), thread=document.getElementById("thread"), q=document.getElementById("q");
   var F={facts:document.getElementById("f-facts"),photo:document.getElementById("f-photo"),diag:document.getElementById("f-diag"),list:document.getElementById("f-list"),remind:document.getElementById("f-remind")};
   function render(sc){
-    var h='<div class="slot"></div>',d=0;
+    var h=sc.photo?'<div class="slot"></div>':'',d=0;
     sc.thread.forEach(function(m,k){d=.35+k*.6;h+='<div class="msg '+m[0]+'" style="--d:'+d.toFixed(2)+'s">'+esc(m[1])+'</div>';});
     h+='<div class="typing" style="--d:'+(d+.7).toFixed(2)+'s"><i></i><i></i><i></i></div>';
     thread.innerHTML=h;
     F.facts.textContent=sc.facts;
-    F.photo.innerHTML='<img src="'+sc.photo.src+'" width="'+sc.photo.w+'" height="'+sc.photo.h+'" alt="'+esc(sc.photo.alt)+'"><p>'+esc(sc.photo.cap)+'</p>';
+    F.photo.style.display=sc.photo?"":"none";
+    if(sc.photo) F.photo.innerHTML='<img src="'+sc.photo.src+'" width="'+sc.photo.w+'" height="'+sc.photo.h+'" alt="'+esc(sc.photo.alt)+'"><p>'+esc(sc.photo.cap)+'</p>';
     F.diag.innerHTML='<span class="dot'+(sc.diag.warn?' warn':'')+'"></span><div><b>'+esc(sc.diag.t)+'</b><span>'+esc(sc.diag.s)+'</span></div>';
     F.list.innerHTML='<span class="hd">'+esc(sc.list.hd)+'</span>'+sc.list.rows.map(function(r){
       return '<div class="row"><b>'+esc(r[0])+'</b><span class="'+(sc.list.price?'price':'act')+'">'+esc(r[1])+'</span></div>';}).join("");
@@ -662,7 +663,7 @@ dialog.cdlg .x svg{width:16px;height:16px}
   }
   var cur=0, DUR=7000, hovering=false, paused=false, busy=false, started=performance.now(), held=0, autoRaf=0;
   // warm the other scenarios' photos once the page is idle
-  (window.requestIdleCallback||function(f){setTimeout(f,2500);})(function(){S.forEach(function(sc){var i=new Image();i.src=sc.photo.src;});});
+  (window.requestIdleCallback||function(f){setTimeout(f,2500);})(function(){S.forEach(function(sc){ if(sc.photo){var i=new Image();i.src=sc.photo.src;} });});
   var dots=document.getElementById("dots");
   S.forEach(function(sc,k){var b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label","Example "+(k+1)+": "+sc.q);
     if(k===0) b.setAttribute("aria-current","true"); b.addEventListener("click",function(){go(k);}); dots.appendChild(b);});
@@ -814,7 +815,10 @@ dialog.cdlg .x svg{width:16px;height:16px}
 
   // ---------- analytics: loaded after the page is usable; events wait in a queue until then ----------
   var AQ=[], aReady=false;
+  // every event says where the visit came from: an in-app browser (Instagram etc.) and the phone type
+  var UA=navigator.userAgent||"", INAPP=/Instagram/.test(UA)?"instagram":/FBAN|FBAV|FB_IAB/.test(UA)?"facebook":/TikTok|musical_ly|Bytedance/i.test(UA)?"tiktok":/LinkedInApp/.test(UA)?"linkedin":/Twitter/.test(UA)?"x":"none";
   function track(name, props){
+    var q={}, k; for(k in (props||{})) q[k]=props[k]; q.in_app=INAPP; q.os=window.DW_OS||"other"; props=q;
     if(!aReady){ AQ.push([name, props]); return; }
     try{ gtag("event", name, props||{}); }catch(e){}
     try{ amplitude.track(name, props||{}); }catch(e){}
@@ -854,6 +858,64 @@ dialog.cdlg .x svg{width:16px;height:16px}
     ["top","how","app","faq","dusk"].forEach(function(id){ var el=document.getElementById(id); if(el) so.observe(el); });
   }
 
+  // ---------- everything a visitor does: opens, taps, scrolling, fields, leaving ----------
+  // Never sends what someone typed, only which control they used.
+  (function(){
+    var t0=Date.now(), maxPct=0, taps=0;
+    function txt(v){ return String(v||"").replace(/\s+/g," ").trim().slice(0,60); }
+    function where(el){ var s=el.closest&&el.closest("section[id],section,footer,#stick,dialog,nav.top"); return s?(s.id||(/^(FOOTER|DIALOG|NAV)$/.test(s.tagName)?s.tagName.toLowerCase():txt(s.className).split(" ")[0])||"page"):"page"; }
+    function refHost(){ try{ return document.referrer?new URL(document.referrer).hostname:""; }catch(e){ return ""; } }
+    track("page_opened",{referrer_host:refHost(), path:location.pathname, width:innerWidth, height:innerHeight});
+
+    addEventListener("click", function(ev){
+      var t=ev.target; if(!t||!t.closest) return;
+      var el=t.closest("a,button,summary,label,input,textarea,select,[role=button]"), kind, label, props;
+      if(el){
+        var tag=el.tagName.toLowerCase();
+        kind=tag==="a"?"link":tag==="summary"?"faq":(tag==="input"||tag==="textarea"||tag==="select"||tag==="label")?"field":"button";
+        label=kind==="field"?(el.name||el.id||el.htmlFor||""):(el.getAttribute("aria-label")||el.textContent);
+      } else {
+        el=t; kind=t.closest("img,svg,picture")?"image":"other";
+        var im=t.closest("img"); label=(im&&im.alt)||t.id||txt(t.className&&t.className.baseVal!==undefined?t.className.baseVal:t.className).split(" ")[0]||t.tagName.toLowerCase();
+      }
+      props={kind:kind, label:txt(label), section:where(el), tap_number:++taps, scroll_pct:maxPct};
+      if(el.id) props.element_id=el.id;
+      if(kind==="link"){ var h=el.getAttribute("href")||""; props.href=h.split("?")[0].slice(0,120); props.outbound=/^https?:/.test(h)&&el.hostname!==location.hostname; }
+      track("ui_tap", props);
+    }, true);
+
+    var marks=[10,25,50,75,90,100], hit={}, lastY=0, upSent=false, tick=false;
+    function onScroll(){
+      tick=false;
+      var d=document.documentElement, full=d.scrollHeight-innerHeight, y=scrollY||d.scrollTop||0;
+      var pct=full>0?Math.min(100,Math.round(y/full*100)):100;
+      if(pct>maxPct) maxPct=pct;
+      marks.forEach(function(m){ if(pct>=m&&!hit[m]){ hit[m]=1; track("scroll_depth",{percent:m, seconds:Math.round((Date.now()-t0)/1000)}); } });
+      if(!upSent&&y<lastY-200&&maxPct>=25){ upSent=true; track("scrolled_back_up",{from_percent:maxPct}); }
+      if(y>lastY||y<lastY-200) lastY=y;
+    }
+    addEventListener("scroll", function(){ if(!tick){ tick=true; requestAnimationFrame(onScroll); } }, {passive:true});
+
+    document.querySelectorAll("details").forEach(function(d){ d.addEventListener("toggle", function(){
+      var q=d.querySelector("summary"); track("faq_toggled",{question:txt(q&&q.textContent), open:d.open}); }); });
+
+    var focused={};
+    addEventListener("focusin", function(ev){ var f=ev.target; if(!f||!/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) return;
+      var n=f.name||f.id||""; if(!n||focused[n]) return; focused[n]=1; track("field_focused",{field:n, section:where(f)}); });
+
+    // leaving: sent by beacon so it still arrives when the tab is closing
+    var left=0, lastLeft=0;
+    function sendLeft(){
+      if(Date.now()-lastLeft<1000) return; lastLeft=Date.now();
+      try{ amplitude.setTransport("beacon"); }catch(e){}
+      track("page_left",{seconds:Math.round((Date.now()-t0)/1000), max_scroll_pct:maxPct, taps:taps, times_left:++left});
+      try{ amplitude.flush(); }catch(e){}
+    }
+    addEventListener("visibilitychange", function(){
+      if(document.visibilityState==="hidden") sendLeft(); else { try{ amplitude.setTransport("fetch"); }catch(e){} } });
+    addEventListener("pagehide", sendLeft);
+  })();
+
   // ---------- store buttons: same tracking and attribution as before ----------
   function storeClick(store){
     var id=uuid();
@@ -889,14 +951,14 @@ dialog.cdlg .x svg{width:16px;height:16px}
   var stick=document.getElementById("stick");
   if(stick&&"IntersectionObserver" in window){
     var inView={};
-    var go=new IntersectionObserver(function(es){
+    var stickObs=new IntersectionObserver(function(es){
       es.forEach(function(en){ inView[en.target.getAttribute("data-get")]=en.isIntersecting; });
       var any=false; for(var k in inView) if(inView[k]) any=true;
       var on=!any&&window.scrollY>120;
       stick.classList.toggle("on",on); stick.setAttribute("aria-hidden",on?"false":"true");
       stick.querySelector("a").tabIndex=on?0:-1;
     });
-    document.querySelectorAll(".get").forEach(function(g){ go.observe(g); });
+    document.querySelectorAll(".get").forEach(function(g){ stickObs.observe(g); });
   }
 
   document.querySelectorAll("[data-go]").forEach(function(a){
