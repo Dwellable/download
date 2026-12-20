@@ -30,6 +30,10 @@
 <meta name="apple-itunes-app" content="app-id=6444394386">
 
 <script>
+  // Which phone is this? Lets the page show one download button that goes straight to the right store.
+  (function(){var m=/[?&]os=(ios|android)/.exec(location.search),u=navigator.userAgent||"",
+    os=m?m[1]:/android/i.test(u)?"android":(/iPhone|iPad|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))?"ios":"";
+    if(os) document.documentElement.className+=" os-"+os; window.DW_OS=os;})();
   // Analytics stubs: calls queue here and the libraries load once the page is usable (see the end of the page).
   window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
   !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -50,9 +54,9 @@
   "featureList":["Answers from a photo, by text","Property info from public records","Maintenance reminders made for your home","Seasonal checklists","Local pros when you need one"]},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"What is Dwellable?","acceptedAnswer":{"@type":"Answer","text":"Dwellable is your personal assistant for homeownership. It knows your home, so you can ask it anything by text or in the app, from a stain on the ceiling to when to replace the water heater. It also sends reminders made for your house and finds a local pro when you need one."}},
-  {"@type":"Question","name":"How do I add my home?","acceptedAnswer":{"@type":"Answer","text":"Enter your number above or text Dwellable, and we'll text you a secure link that's just for you. Open it, sign in with Apple or your email, and add your address. It takes about a minute. The link works once and expires after 15 minutes, so no one else can use it. If you use the app, you add your home when you sign up."}},
+  {"@type":"Question","name":"How do I add my home?","acceptedAnswer":{"@type":"Answer","text":"Download the free app, sign up, and enter your address. It takes about a minute. Prefer to text? Text Dwellable and we'll send you a secure link that's just for you. Open it, sign in with Apple or your email, and add your address. The link works once and expires after 15 minutes, so no one else can use it."}},
   {"@type":"Question","name":"How does Dwellable know about my home?","acceptedAnswer":{"@type":"Answer","text":"When you add your home, Dwellable pulls its public records, like the year it was built, its size, and its heating and cooling. It uses them to plan reminders and to answer questions for your house, not a generic one."}},
-  {"@type":"Question","name":"Do I need to download an app?","acceptedAnswer":{"@type":"Answer","text":"No. You can start by text. The free iOS and Android apps add your property info, reminders and checklists in one place."}},
+  {"@type":"Question","name":"Do I need to download an app?","acceptedAnswer":{"@type":"Answer","text":"The free iPhone and Android apps are the best way to use Dwellable. They keep your property info, reminders and checklists in one place. You can also start by text, with no app."}},
   {"@type":"Question","name":"Is Dwellable free?","acceptedAnswer":{"@type":"Answer","text":"Yes, it's free to start, by text or in the app."}},
   {"@type":"Question","name":"Can Dwellable find someone to fix it?","acceptedAnswer":{"@type":"Answer","text":"Yes. When a job needs a pro, Dwellable suggests well-reviewed local pros near you. You choose who to contact."}},
   {"@type":"Question","name":"How can I stop the texts?","acceptedAnswer":{"@type":"Answer","text":"Reply STOP at any time and the texts stop. Reply HELP for help."}}]}
@@ -149,7 +153,7 @@ h1{font-size:clamp(2.6rem,5vw,4.4rem);font-weight:750;letter-spacing:-.035em;lin
 .slab:nth-child(4){transform:translateZ(-.3em);background:#D9D1BE}
 .body{position:absolute;inset:0;border-radius:3.1em;background:linear-gradient(145deg,#EEE8DA,var(--frame));padding:.42em;box-shadow:inset 0 0 0 .1em #F8F4EA}
 .bezel{height:100%;border-radius:2.75em;background:#2C332E;padding:.28em}
-.screen{position:relative;height:100%;border-radius:2.5em;background:var(--paper);overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
+.screen{position:relative;height:100%;border-radius:2.5em;background:#FDFCFB;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
 .island{position:absolute;top:.7em;left:50%;width:5.2em;height:1.5em;margin-left:-2.6em;border-radius:1em;background:#1E2420;z-index:2}
 .sheen{position:absolute;inset:.42em;border-radius:2.75em;pointer-events:none;mix-blend-mode:screen;
   background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.3) 45%,rgba(255,255,255,.05) 55%,transparent 66%);
@@ -157,12 +161,20 @@ h1{font-size:clamp(2.6rem,5vw,4.4rem);font-weight:750;letter-spacing:-.035em;lin
 .contact{display:flex;flex-direction:column;align-items:center;gap:.25em;padding:2.9em 0 .7em;font-size:.78em;color:var(--ink-soft);background:#F8F3E8;border-bottom:1px solid #EDE6D6}
 .contact .house{width:3.1em;height:3.1em;border-radius:50%;background:#EEF0E6}
 .contact b{color:var(--ink);font-weight:650;font-size:1.1em}
-.thread{flex:1;min-height:0;overflow:hidden;justify-content:flex-end;display:flex;flex-direction:column;gap:.5em;padding:.9em .75em 1.4em;font-size:.9em;line-height:1.33;transition:opacity .35s ease}
-.msg{max-width:82%;padding:.55em .85em;border-radius:1.2em}
-.me{align-self:flex-end;background:var(--evergreen);color:#FBF7EF;border-bottom-right-radius:.35em}
-.it{align-self:flex-start;background:#EFE8D9;border-bottom-left-radius:.35em}
+.thread{flex:1;min-height:0;overflow:hidden;justify-content:flex-end;display:flex;flex-direction:column;gap:.6em;padding:.9em .8em .9em;font-size:.9em;line-height:1.33;transition:opacity .35s ease}
+.msg{max-width:86%;padding:.55em .85em;border-radius:1.2em}
+.me{align-self:flex-end;background:#E9E7E3;color:#3A3F3B}
+.it{align-self:flex-start;max-width:100%;padding:.1em .15em;color:#3A3F3B}
+.appbar{padding:2.9em .8em .2em;font-size:.82em}
+.appbar .back{display:inline-flex;align-items:center;gap:.25em;padding:.45em .85em .45em .55em;border-radius:99px;background:#F6F5F2;color:#2F5445;font-weight:550;box-shadow:0 .25em .8em -.3em rgba(40,40,30,.35)}
+.appbar svg{width:1.05em;height:1.05em}
+.ask{flex:none;display:flex;align-items:center;gap:.55em;margin:0 .7em 1.1em;padding:.6em .7em;border-radius:1.2em;background:#F1F0ED;box-shadow:0 0 0 1px #DEDCD6;color:#A9A7A1;font-size:.82em}
+.ask svg{width:1.5em;height:1.5em;color:#2F5445;flex:none}
+.ask span{flex:1;white-space:nowrap;overflow:hidden}
+.ask i{width:1.9em;height:1.9em;border-radius:50%;background:#CFCDC8;display:grid;place-items:center;flex:none}
+.ask i svg{width:1.05em;height:1.05em;color:#fff}
 .slot{flex:none;align-self:flex-end;width:38%;aspect-ratio:4/5;border-radius:1em;border:1.5px dashed #D6CDB9;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(214,205,185,.3) 6px 7px)}
-.typing{align-self:flex-start;display:flex;gap:.3em;background:#EFE8D9;border-radius:1.2em;padding:.75em .9em}
+.typing{align-self:flex-start;display:flex;gap:.3em;background:#EFEDE8;border-radius:1.2em;padding:.75em .9em}
 .typing i{width:.45em;height:.45em;border-radius:50%;background:#A39B8B}
 
 .float{position:absolute;transform:translateZ(var(--z));border-radius:1.2em;background:var(--paper);color:var(--ink);font-size:1em;line-height:1.3;
@@ -296,6 +308,42 @@ footer .brand{display:flex;align-items:center;gap:.45rem}
   .cast{width:120vw;right:-40%;top:30%}
 }
 
+/* download-first call to action */
+.get{display:flex;flex-wrap:wrap;gap:.7rem}
+.get.center{justify-content:center}
+.btn.big{font-size:1.12rem;padding:1.05rem 1.6rem;box-shadow:0 14px 30px -16px rgba(29,74,55,.7)}
+.btn.alt{background:var(--paper);color:var(--evergreen);box-shadow:0 0 0 1.5px var(--evergreen) inset}
+.os-ios [data-os=android],.os-android [data-os=ios]{display:none}
+.os-android .btn.alt{background:var(--evergreen);color:var(--cream);box-shadow:0 14px 30px -16px rgba(29,74,55,.7)}
+.dusk .get .btn,.os-android .dusk .get .btn.alt{background:var(--lamp);color:var(--ink);box-shadow:0 20px 50px -20px rgba(0,0,0,.55)}
+.fine2{font-size:.9rem}
+.textbox{display:flex;flex-direction:column;gap:.9rem}
+.textbox[hidden]{display:none}
+.stick{display:none}
+@media (max-width:760px){
+  .os-ios .get .btn,.os-android .get .btn{width:100%}
+  .stick{position:fixed;left:.6rem;right:.6rem;bottom:calc(.6rem + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:.7rem;
+    background:var(--paper);border-radius:1.1rem;padding:.6rem .7rem;box-shadow:0 0 0 1px var(--rule),0 18px 40px -14px rgba(40,30,10,.45);
+    transform:translateY(160%);transition:transform .3s ease;visibility:hidden}
+  .stick.on{transform:none;visibility:visible}
+  .stick .house{border-radius:.6rem;flex:none}
+  .st-copy{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.2}
+  .st-copy b{font-size:.98rem;color:var(--ink)}
+  .st-copy span{font-size:.8rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stick .btn{flex:none;padding:.7rem 1.1rem;font-size:.95rem}
+  body{padding-bottom:4.6rem}
+  /* a calmer first screen on phones: logo, hook, one line, one button */
+  nav.top .links .btn{display:none}
+  .wide{display:none}
+  .cast{display:none}
+  .copy{gap:1rem}
+  .hero .fine{justify-content:space-between}
+  .hero .swap{font-weight:550;color:var(--ink-soft)}
+  .f-facts,.f-remind,.f-list{display:none}
+  .stage{font-size:clamp(9px,3.1vw,14px)}
+}
+@media (prefers-reduced-motion:reduce){.stick{transition:none}}
+
 /* production additions */
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip{position:absolute;left:1rem;top:-3rem;z-index:20;background:var(--evergreen);color:var(--cream);padding:.6rem 1rem;border-radius:999px;font-weight:650;text-decoration:none}
@@ -363,18 +411,21 @@ dialog.cdlg .x svg{width:16px;height:16px}
 <a class="skip" href="#top">Skip to content</a>
 
 <main id="main">
-<section class="hero grain gut" aria-label="Dwellable, home help by text">
+<section class="hero grain gut" aria-label="Dwellable, the app that knows your home">
   <div class="cast" aria-hidden="true"><div class="panes"><i></i><i></i><i></i><i></i></div></div>
   <div class="inner">
     <header><nav class="top" aria-label="Main">
       <a class="brand" href="/" aria-label="Dwellable home"><img class="house" src="/assets/house-96.webp" width="38" height="38" alt=""><span class="wordmark">dwellable</span></a>
-      <div class="links"><a class="opt" href="#how">How it works</a><a class="opt" href="#app">The app</a><a href="#faq">FAQ</a><a class="btn sm" href="#top" data-go="nav">Text us</a></div>
+      <div class="links"><a class="opt" href="#how">How it works</a><a class="opt" href="#app">The app</a><a href="#faq">FAQ</a><a class="btn sm" href="#top" data-getapp="nav">Get the app</a></div>
     </nav></header>
 
     <div class="hero-grid" id="top">
       <div class="copy">
-        <h1><span class="q" id="q" aria-hidden="true"><span class=on><mark>Weird ceiling stain?</mark></span><span><mark>Green crust on a pipe?</mark></span><span><mark>Towel bar pulling out?</mark></span></span><span class="sr">Something wrong at home? </span>Text us a photo.</h1>
-        <p class="sub">Dwellable is your personal assistant for homeownership. It knows your home, so you can ask it anything.</p>
+        <h1><span class="q" id="q" aria-hidden="true"><span class=on><mark>Weird ceiling stain?</mark></span><span><mark>Green crust on a pipe?</mark></span><span><mark>Towel bar pulling out?</mark></span></span><span class="sr">Something wrong at home? </span>Ask Dwellable.</h1>
+        <p class="sub">The free app that knows your house. Ask it anything<span class="wide">, get reminders made for your home, and find a local pro when you need one</span>.</p>
+        <div class="get" data-get="hero"><a class="btn big store" data-store="App Store" data-os="ios" href="https://apps.apple.com/us/app/dwellable-home-maintenance/id6444394386?itsct=apps_box_badge&amp;itscg=30200" target="_blank" rel="noopener"><span class="ico apple" aria-hidden="true"></span>Download for iPhone</a><a class="btn big store alt" data-store="Play Store" data-os="android" href="https://play.google.com/store/apps/details?id=com.dwellable&amp;pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1" target="_blank" rel="noopener"><span class="ico android" aria-hidden="true"></span>Download for Android</a></div>
+        <div class="fine"><span>Free to start<span class="wide">. Takes about a minute</span>.</span><button class="swap" type="button" id="by-text" aria-expanded="false" aria-controls="textbox">Or start by text</button></div>
+        <div class="textbox" id="textbox" hidden>
         <form class="capture" id="capture" novalidate data-msg="msg1" data-consent="consent1" data-swap="swap1" data-where="hero">
           <label for="contact-field" class="sr">Mobile number</label>
           <input id="contact-field" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="12" placeholder="555-123-4567" aria-describedby="consent1 msg1">
@@ -382,20 +433,22 @@ dialog.cdlg .x svg{width:16px;height:16px}
           <button class="btn" type="submit">Text me</button>
         </form>
         <p class="msgbox" id="msg1" aria-live="polite"></p>
-        <div class="fine"><span>Free to start. No app needed.</span><button class="swap" type="button" id="swap1">Use email instead</button></div>
+        <div class="fine"><span>We'll text you a link to get started.</span><button class="swap" type="button" id="swap1">Use email instead</button></div>
         <p class="consent" id="consent1">By entering your number, you agree to get texts from Dwellable. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <span class="links"><a href="/terms.html">Terms</a> · <a href="/privacy-policy.html">Privacy</a></span></p>
+        </div>
       </div>
 
       <div class="stage" id="stage">
         <div class="floor" aria-hidden="true"></div>
-        <div class="rig in" id="rig" role="img" aria-label="A phone showing a text conversation with Dwellable about a problem at home: the photo, the likely cause, and what to do next.">
+        <div class="rig in" id="rig" role="img" aria-label="A phone showing the Dwellable app answering a question about a problem at home: the photo, the likely cause, and what to do next.">
           <div class="phone">
             <div class="slab"></div><div class="slab"></div><div class="slab"></div><div class="slab"></div>
             <div class="body"><div class="bezel">
               <div class="screen">
                 <div class="island"></div>
-                <div class="contact"><img class="house" src="/assets/house-96.webp" width="48" height="48" alt=""><b>Dwellable</b></div>
+                <div class="appbar"><span class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</span></div>
                 <div class="thread" id="thread"><div class="slot"></div><div class="msg me" style="--d:0.35s">What is this on my ceiling?</div><div class="msg it" style="--d:0.95s">Looks like a slow leak. Is there a bathroom above it?</div><div class="msg me" style="--d:1.55s">Yes, the upstairs shower</div><div class="msg it" style="--d:2.15s">Then it&#x27;s likely the drain. Two plumbers nearby can look this week.</div><div class="typing" style="--d:2.85s"><i></i><i></i><i></i></div></div>
+                <div class="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg><span>Ask about your home...</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg></i></div>
               </div>
             </div><div class="sheen"></div></div>
           </div>
@@ -418,7 +471,7 @@ dialog.cdlg .x svg{width:16px;height:16px}
 
 <section class="how gut" id="how" aria-labelledby="how-h">
   <div class="inner">
-  <h2 id="how-h">From your home to a plan made for it.</h2>
+  <h2 id="how-h">Add your address. Get your plan.</h2>
   <div class="map" id="map">
     <svg viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="A winding road through a neighborhood with four stops, ending at a house with its lights on.">
       <defs><linearGradient id="hillfade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".1" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -436,16 +489,16 @@ dialog.cdlg .x svg{width:16px;height:16px}
       <g id="stops"></g>
       <g id="car"><rect x="-17" y="-9" width="34" height="18" rx="7" fill="#1D4A37"/><rect x="-6" y="-6.5" width="13" height="13" rx="3" fill="#FFE7B0"/><circle cx="15" cy="-5" r="2.2" fill="#FFD27A"/><circle cx="15" cy="5" r="2.2" fill="#FFD27A"/></g>
     </svg>
-    <div class="lab" data-k="0" aria-hidden="true"><b>Add your home</b><span>By text or in the app. It takes about a minute.</span></div>
+    <div class="lab" data-k="0" aria-hidden="true"><b>Add your home</b><span>Download the app and enter your address. It takes about a minute.</span></div>
     <div class="lab" data-k="1" aria-hidden="true"><b>We pull your home's records</b><span>Year built, size, heating, cooling and more, from public records.</span></div>
     <div class="lab" data-k="2" aria-hidden="true"><b>You get a plan for your house</b><span>Reminders and seasonal checklists made for its age, systems and weather.</span></div>
-    <div class="lab" data-k="3" aria-hidden="true"><b>Text us anytime</b><span>Send a photo of anything odd. Get a straight answer, and a pro if you need one.</span></div>
+    <div class="lab" data-k="3" aria-hidden="true"><b>Ask anytime</b><span>Send a photo of anything odd. Get a straight answer, and a pro if you need one.</span></div>
   </div>
   <ol class="how-list">
-    <li><span class="n">1</span><div><b>Add your home</b><span>By text or in the app. It takes about a minute.</span></div></li>
+    <li><span class="n">1</span><div><b>Add your home</b><span>Download the app and enter your address. It takes about a minute.</span></div></li>
     <li><span class="n">2</span><div><b>We pull your home's records</b><span>Year built, size, heating, cooling and more, from public records.</span></div></li>
     <li><span class="n">3</span><div><b>You get a plan for your house</b><span>Reminders and seasonal checklists made for its age, systems and weather.</span></div></li>
-    <li><span class="n">4</span><div><b>Text us anytime</b><span>Send a photo of anything odd. Get a straight answer, and a pro if you need one.</span></div></li>
+    <li><span class="n">4</span><div><b>Ask anytime</b><span>Send a photo of anything odd. Get a straight answer, and a pro if you need one.</span></div></li>
   </ol>
   </div>
 </section>
@@ -459,10 +512,7 @@ dialog.cdlg .x svg{width:16px;height:16px}
         <li><b>Property info.</b> What your home has, and how old it is.</li>
         <li><b>Reminders.</b> Suggested for your house, not a generic list.</li>
       </ul>
-      <div class="stores">
-        <a class="btn store" data-store="App Store" href="https://apps.apple.com/us/app/dwellable-home-maintenance/id6444394386?itsct=apps_box_badge&amp;itscg=30200" target="_blank" rel="noopener"><span class="ico apple" aria-hidden="true"></span>iOS<span class="sr"> app on the App Store</span></a>
-        <a class="btn soft store" data-store="Play Store" href="https://play.google.com/store/apps/details?id=com.dwellable&amp;pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1" target="_blank" rel="noopener"><span class="ico android" aria-hidden="true"></span>Android<span class="sr"> app on Google Play</span></a>
-      </div>
+      <div class="get" data-get="app"><a class="btn big store" data-store="App Store" data-os="ios" href="https://apps.apple.com/us/app/dwellable-home-maintenance/id6444394386?itsct=apps_box_badge&amp;itscg=30200" target="_blank" rel="noopener"><span class="ico apple" aria-hidden="true"></span>Download for iPhone</a><a class="btn big store alt" data-store="Play Store" data-os="android" href="https://play.google.com/store/apps/details?id=com.dwellable&amp;pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1" target="_blank" rel="noopener"><span class="ico android" aria-hidden="true"></span>Download for Android</a></div>
     </div>
     <div class="fan">
       <div class="fan-rig">
@@ -479,9 +529,9 @@ dialog.cdlg .x svg{width:16px;height:16px}
     <div class="faq-side"><h2 id="faq-h">Questions, answered.</h2><p>Something else? <a href="mailto:hello@dwellable.app" data-contact="">Send us a message</a>.</p></div>
     <div>
       <details><summary>What is Dwellable?</summary><p>Dwellable is your personal assistant for homeownership. It knows your home, so you can ask it anything by text or in the app, from a stain on the ceiling to when to replace the water heater. It also sends reminders made for your house and finds a local pro when you need one.</p></details>
-      <details><summary>How do I add my home?</summary><p>Enter your number above or text Dwellable, and we'll text you a secure link that's just for you. Open it, sign in with Apple or your email, and add your address. It takes about a minute. The link works once and expires after 15 minutes, so no one else can use it. If you use the app, you add your home when you sign up.</p></details>
+      <details><summary>How do I add my home?</summary><p>Download the free app, sign up, and enter your address. It takes about a minute. Prefer to text? Text Dwellable and we'll send you a secure link that's just for you. Open it, sign in with Apple or your email, and add your address. The link works once and expires after 15 minutes, so no one else can use it.</p></details>
       <details><summary>How does Dwellable know about my home?</summary><p>When you add your home, Dwellable pulls its public records, like the year it was built, its size, and its heating and cooling. It uses them to plan reminders and to answer questions for your house, not a generic one.</p></details>
-      <details><summary>Do I need to download an app?</summary><p>No. You can start by text. The free iOS and Android apps add your property info, reminders and checklists in one place.</p></details>
+      <details><summary>Do I need to download an app?</summary><p>The free iPhone and Android apps are the best way to use Dwellable. They keep your property info, reminders and checklists in one place. You can also start by text, with no app.</p></details>
       <details><summary>Is Dwellable free?</summary><p>Yes, it's free to start, by text or in the app.</p></details>
       <details><summary>Can Dwellable find someone to fix it?</summary><p>Yes. When a job needs a pro, Dwellable suggests well-reviewed local pros near you. You choose who to contact.</p></details>
       <details><summary>How can I stop the texts?</summary><p>Reply STOP at any time and the texts stop. Reply HELP for help. See our <a href="/terms.html">Terms</a> and <a href="/privacy-policy.html">Privacy Policy</a>.</p></details>
@@ -495,14 +545,8 @@ dialog.cdlg .x svg{width:16px;height:16px}
   <div class="inner">
     <h2 id="dusk-h">Your home, looked after.</h2>
     <p>Every house on the street needs something. Dwellable keeps track of yours.</p>
-    <form class="capture" id="capture2" novalidate data-msg="msg2" data-consent="consent2" data-where="closing">
-      <label for="contact-field-2" class="sr">Mobile number</label>
-      <input id="contact-field-2" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="12" placeholder="555-123-4567" aria-describedby="consent2 msg2">
-      <span class="hp" aria-hidden="true"><input tabindex="-1" autocomplete="off" name="company"></span>
-      <button class="btn lamp" type="submit">Text me</button>
-    </form>
-    <p class="msgbox" id="msg2" aria-live="polite"></p>
-    <p class="consent" id="consent2">By entering your number, you agree to get texts from Dwellable. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <span class="links"><a href="/terms.html">Terms</a> · <a href="/privacy-policy.html">Privacy</a></span></p>
+    <div class="get center" data-get="closing"><a class="btn big store" data-store="App Store" data-os="ios" href="https://apps.apple.com/us/app/dwellable-home-maintenance/id6444394386?itsct=apps_box_badge&amp;itscg=30200" target="_blank" rel="noopener"><span class="ico apple" aria-hidden="true"></span>Download for iPhone</a><a class="btn big store alt" data-store="Play Store" data-os="android" href="https://play.google.com/store/apps/details?id=com.dwellable&amp;pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1" target="_blank" rel="noopener"><span class="ico android" aria-hidden="true"></span>Download for Android</a></div>
+    <p class="fine2">Free to start. iPhone and Android.</p>
   </div>
   <svg class="street" id="street" viewBox="0 80 1400 220" width="1400" height="220" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs>
@@ -515,12 +559,18 @@ dialog.cdlg .x svg{width:16px;height:16px}
 </section>
 </main>
 
+<div class="stick" id="stick" aria-hidden="true">
+  <img class="house" src="/assets/house-96.webp" width="36" height="36" alt="">
+  <div class="st-copy"><b>Dwellable</b><span>Free home assistant app</span></div>
+  <a class="btn sm" href="#top" data-getapp="sticky" tabindex="-1">Get the app</a>
+</div>
+
 <div class="gut"><footer class="inner">
   <div class="f-brand">
     <span class="brand"><img class="house" src="/assets/house-96.webp" width="28" height="28" alt="" loading="lazy"><span class="wordmark" style="font-size:1.25rem">dwellable</span></span>
     <p>Your home, looked after.</p>
   </div>
-  <nav class="f-col" aria-label="Product"><b>Product</b><a href="#how">How it works</a><a href="#app">The app</a><a href="#top" data-go="footer">Text Dwellable</a></nav>
+  <nav class="f-col" aria-label="Product"><b>Product</b><a href="#how">How it works</a><a href="#app">The app</a><a href="#top" data-getapp="footer">Get the app</a><a href="#top" data-go="footer">Text Dwellable</a></nav>
   <nav class="f-col" aria-label="Home guides"><b>Home guides</b><a href="/guides/carbon-monoxide-detectors">Carbon monoxide detectors</a><a href="/guides/oil-burner-tune-up">Oil burner tune-up</a><a href="/guides/frozen-pipes">Frozen pipes</a><a href="/guides/furnace-not-working">Furnace not working</a><a href="/guides/winter-home-checklist">Winter home checklist</a><a href="/guides/">All guides</a></nav>
   <nav class="f-col" aria-label="Company"><b>Company</b><a href="mailto:hello@dwellable.app" data-contact="">Contact us</a><a href="mailto:hello@dwellable.app?subject=Partnership" data-contact="Partnership">Partner with us</a></nav>
   <nav class="f-col" aria-label="Legal"><b>Legal</b><a href="/terms.html">Terms of Use</a><a href="/privacy-policy.html">Privacy Policy</a></nav>
@@ -821,10 +871,39 @@ dialog.cdlg .x svg{width:16px;height:16px}
       }
     });
   });
+  // ---------- get the app: on a phone one tap goes to its store; elsewhere it shows both buttons ----------
+  var OS=window.DW_OS||"", heroGet=document.querySelector('.get[data-get="hero"]');
+  if(OS) document.querySelectorAll(".get a").forEach(function(a){ a.removeAttribute("target"); });   // in-app browsers handle a plain link best
+  document.querySelectorAll("[data-getapp]").forEach(function(a){
+    a.addEventListener("click", function(ev){
+      ev.preventDefault(); track("cta_clicked",{where:a.getAttribute("data-getapp"), kind:"get_app"});
+      var b=OS&&heroGet&&heroGet.querySelector('[data-os="'+OS+'"]');
+      if(b) return b.click();
+      document.getElementById("top").scrollIntoView({behavior:reduce?"auto":"smooth", block:"start"});
+    });
+  });
+  var textbox=document.getElementById("textbox"), byText=document.getElementById("by-text");
+  function openText(){ if(!textbox||!textbox.hidden) return; textbox.hidden=false; byText.setAttribute("aria-expanded","true"); byText.hidden=true; }
+  if(byText) byText.addEventListener("click", function(){ track("cta_clicked",{where:"hero", kind:"by_text"}); openText();
+    var f=document.getElementById("contact-field"); if(f) f.focus(); });
+  var stick=document.getElementById("stick");
+  if(stick&&"IntersectionObserver" in window){
+    var inView={};
+    var go=new IntersectionObserver(function(es){
+      es.forEach(function(en){ inView[en.target.getAttribute("data-get")]=en.isIntersecting; });
+      var any=false; for(var k in inView) if(inView[k]) any=true;
+      var on=!any&&window.scrollY>120;
+      stick.classList.toggle("on",on); stick.setAttribute("aria-hidden",on?"false":"true");
+      stick.querySelector("a").tabIndex=on?0:-1;
+    });
+    document.querySelectorAll(".get").forEach(function(g){ go.observe(g); });
+  }
+
   document.querySelectorAll("[data-go]").forEach(function(a){
     a.addEventListener("click", function(ev){
       track("cta_clicked",{where:a.getAttribute("data-go")});
       var f=document.getElementById("contact-field"); if(!f) return;
+      openText();
       ev.preventDefault(); document.getElementById("top").scrollIntoView({behavior:reduce?"auto":"smooth", block:"start"});
       setTimeout(function(){ f.focus({preventScroll:true}); }, reduce?0:450);
     });
